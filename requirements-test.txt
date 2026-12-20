@@ -1,0 +1,11 @@
+# Versions present in the verified Windows development environment.
+# Fresh installation in a clean environment remains to be tested.
+numpy==2.4.6
+sounddevice==0.5.5
+keyring==25.7.0
+Pillow==12.3.0
+psutil==7.2.2
+requests==2.34.2
+python-docx==1.2.0
+pyperclip==1.11.0
+websockets==17.2

@@ -1,0 +1,374 @@
+{
+  "format": 1,
+  "export_date": "2026-12-19",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "9969b4998900d3b0b8efc7128055fc50816c2d79e4be9cb0288a4a3c045962cd"
+    },
+    {
+      "path": ".gitattributes",
+      "sha256": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "1cbd12243ce945b62e7d2cb26da5c119b9842a614b6301b40638f216fbc2bae9"
+    },
+    {
+      "path": "app/check_outlook.py",
+      "sha256": "dbff09c75d5c13bed785d5f0e2f37ec82387482209ee115b12e06ff1beda3441"
+    },
+    {
+      "path": "app/hud.html",
+      "sha256": "b05afba85533767638f315052e3c1ce86055b77d2b400095e37c255e8b44d13d"
+    },
+    {
+      "path": "app/jarvis v6.0.py",
+      "sha256": "f1f8c14d171f8791e0f62c029993336f9fff0e3670f68c490ec604fdf1bb415e"
+    },
+    {
+      "path": "app/jarvis_action_checks.py",
+      "sha256": "657be5c6d6f3606580738e96f5d0b69c93539b9a1c3dd5f92f6558d12367bac6"
+    },
+    {
+      "path": "app/jarvis_analysis.py",
+      "sha256": "451baebaede5c3965d7b9c295116439163a6c871e04f0ac46d6b625c967e1df5"
+    },
+    {
+      "path": "app/jarvis_analysis_export.py",
+      "sha256": "66e2342d1127fa60d280739cfc5e548c093175f1ef009a3e1844e6975730e2fb"
+    },
+    {
+      "path": "app/jarvis_analysis_tools.py",
+      "sha256": "0d2c59af15f588411d519e1edc3bda7dbfe7ba3ebd1016faa528ea7df45d6c53"
+    },
+    {
+      "path": "app/jarvis_app_catalog.py",
+      "sha256": "6d11d95d2907845e1b82d03ab65930f4da89e9638227ae16655de7abb463dbd5"
+    },
+    {
+      "path": "app/jarvis_audio.py",
+      "sha256": "ae61c97174358f60a93d21eaf47e6894e6f3168c31d421e10609fa1db34d0133"
+    },
+    {
+      "path": "app/jarvis_brain.py",
+      "sha256": "a49a701609a9376f4c2d6a573d962f764dc214517b6582949481bb6adabaf749"
+    },
+    {
+      "path": "app/jarvis_browser.py",
+      "sha256": "b3633d2faa907c575ecd4da7efc72473c85d40bbb5afdfec9e598f26692cb322"
+    },
+    {
+      "path": "app/jarvis_calendar.py",
+      "sha256": "5956262a1df03b95844102b2be634e50ba3f3e14155d76d213f5fd3392268cd1"
+    },
+    {
+      "path": "app/jarvis_calendar_actions.py",
+      "sha256": "3e8fc288a6f91ab8e842ec8769d9eb89171b62fea04997fd255bbf1c43e5ed67"
+    },
+    {
+      "path": "app/jarvis_camera.py",
+      "sha256": "f4895daf93c362b9bae14cbb96b80202fabb231421b6ff98fd7665fc3f5c064c"
+    },
+    {
+      "path": "app/jarvis_camera_vision.py",
+      "sha256": "12fe32780309b0616e269b649e9f6c887034a5dd7020d81eb219962cc4aa421e"
+    },
+    {
+      "path": "app/jarvis_camera_worker.py",
+      "sha256": "062fad055bf433b0c26792506135e42d50cc04ee0980fe866fa56cd6ce9689e0"
+    },
+    {
+      "path": "app/jarvis_chrome/manifest.json",
+      "sha256": "67ac898412d779c24c7f4f076ac1832c6f21387bc10e0507603b93697d723215"
+    },
+    {
+      "path": "app/jarvis_chrome/popup.css",
+      "sha256": "7622c80523e08d1c64949bf1d403c99c32cc33406aa517dc43bc75144af75e38"
+    },
+    {
+      "path": "app/jarvis_chrome/popup.html",
+      "sha256": "29cce263bb8eeeddfef4f46427797acb5725e078500d2ba198d1dd05a166289b"
+    },
+    {
+      "path": "app/jarvis_chrome/popup.js",
+      "sha256": "31c1f4f9b6d56aaf5066e3426883bce125f8e69f3c0955752e594e2a548ff474"
+    },
+    {
+      "path": "app/jarvis_chrome/worker.js",
+      "sha256": "48322e891c4583f2761c501ec8b212208b75b0bb0095da6779aa9a38209e7ea1"
+    },
+    {
+      "path": "app/jarvis_core.py",
+      "sha256": "560cc79072911fe739fb5e9971557f36851425b35d331cd790e037ac2b9030ce"
+    },
+    {
+      "path": "app/jarvis_decisions.py",
+      "sha256": "0948b395f68586e596374340b5af55a05106d7ecf037a8448c65b732e32d0421"
+    },
+    {
+      "path": "app/jarvis_delivery.py",
+      "sha256": "55c0ff89aa5fabab92749953e4ab2e3ed91f22a51b23d3ab79767766c6292956"
+    },
+    {
+      "path": "app/jarvis_desktop.py",
+      "sha256": "a0968bf500339870efec37872bb0729b273de02bd00222306bf16072f0cb1d53"
+    },
+    {
+      "path": "app/jarvis_edith.py",
+      "sha256": "022bf86ea7746be2b74a18e92e597ec834a16b8f45059c67b5aef24bdfb00477"
+    },
+    {
+      "path": "app/jarvis_fenrir.py",
+      "sha256": "ffd149094cca1cc3c886392685a897406d7f3979da6d554e0720206b125db58d"
+    },
+    {
+      "path": "app/jarvis_fenrir_worker.py",
+      "sha256": "534e3f6846ef37fd18d101c1d98de1c75717c30adb0f3ab3eb8ffc25875bc58e"
+    },
+    {
+      "path": "app/jarvis_intelligence.py",
+      "sha256": "11c34095effbad08d2092b288c3df7ef6dfa33499c326c66480fc134b3536dd0"
+    },
+    {
+      "path": "app/jarvis_intro_worker.py",
+      "sha256": "646f394242c1e95fdb90bba57a084bfe02104df054c448f89008592d491e3fc3"
+    },
+    {
+      "path": "app/jarvis_memory.py",
+      "sha256": "57e744731b6e4e03988645f50df0f9c0aa4b0ade01225b3feabc5b8172769a7e"
+    },
+    {
+      "path": "app/jarvis_memory_export.py",
+      "sha256": "8b4d948ccb4c44556546ad12f42310438fdbb23b5d55229ddb130c1326ad5322"
+    },
+    {
+      "path": "app/jarvis_memory_tools.py",
+      "sha256": "bfa7aa13ce2aac91cba058376389292930de1ee2b60055e302374142d7bcd399"
+    },
+    {
+      "path": "app/jarvis_mission_batches.py",
+      "sha256": "a6aee01664123ef11a0f047423c002f6484d6789d22e1b2b7056d0f8b84fed4c"
+    },
+    {
+      "path": "app/jarvis_mission_service.py",
+      "sha256": "1d988992071916bb6e9da4db66b1a685dca738f412865147fa4ce97f7860a682"
+    },
+    {
+      "path": "app/jarvis_missions.py",
+      "sha256": "cd4c9528ba9a506152efbc0cbc8c95ef2974faba0f9ea84c8e816c6b6264f712"
+    },
+    {
+      "path": "app/jarvis_operations.py",
+      "sha256": "bb401ef00d30cc7059447702ae44676a101cbba27226470096f808f09ad2d48f"
+    },
+    {
+      "path": "app/jarvis_paths.py",
+      "sha256": "c9ab2fc85f0c1f727da1fa4dd103535b1ec49e104514fc6994089ceff1589486"
+    },
+    {
+      "path": "app/jarvis_remote_camera.py",
+      "sha256": "a86479dec4a1f922a55d4d5df605527ea0ffeab186799bd333e561a0315cfd96"
+    },
+    {
+      "path": "app/jarvis_restore_guard.py",
+      "sha256": "34bd1a0e4e934437e8e91b597d1d6c1c7921b37898bca1d5583691ddde60d9d4"
+    },
+    {
+      "path": "app/jarvis_telegram.py",
+      "sha256": "51a9f694c088f8e4f54d85e0e3b171fb721b50decc2698ac5c07d8d777cdadeb"
+    },
+    {
+      "path": "app/jarvis_tools.py",
+      "sha256": "74b2f731e02cabf32fd3531fbd03c49a6788f30bfedde350c009f83e8a858cbe"
+    },
+    {
+      "path": "app/jarvis_ui/app.js",
+      "sha256": "da9b12cb1d7543ec265b2c28fc1f5d7d77c3360dea4d1941c1f022b6d68658e8"
+    },
+    {
+      "path": "app/jarvis_ui/index.html",
+      "sha256": "51c6e4ac49e0fa004fc335dffe72faa72fea289430ce9065e0ed3eadd6af1c2c"
+    },
+    {
+      "path": "app/jarvis_ui/robot.js",
+      "sha256": "57111c855eac0a754c64a8e9cdc47147419e65c3abb8bb614f433978fa350d7c"
+    },
+    {
+      "path": "app/jarvis_ui/style.css",
+      "sha256": "408abf72511576261bbddd6975deedfeab6b0ffce063f5c05047c985cd5df820"
+    },
+    {
+      "path": "app/jarvis_ui/three.min.js",
+      "sha256": "170c6789f43217c96b3170f4b42fafe135de7f7cd48497a4218f9757ee1d49fa"
+    },
+    {
+      "path": "app/jarvis_worker_lock.py",
+      "sha256": "3477e6c6fe36ff26524d577243678c1c0cea9905861f71ec96f6b826428873db"
+    },
+    {
+      "path": "app/requirements-chrome.txt",
+      "sha256": "9c1777c58db0f21904d6205343ef0097d6d06d0d7f27df0bf91ca1d096780cc1"
+    },
+    {
+      "path": "app/requirements-desktop.txt",
+      "sha256": "2e8ceee9c7fc891849bea124b294cf52c13cd38bb9cbb2bcb717f51681c0ff57"
+    },
+    {
+      "path": "app/sentinel_capture.py",
+      "sha256": "7049bd4979392d936daf847e44c12ab24731aa922f3fecb1c1b6808729948abe"
+    },
+    {
+      "path": "app/sentinel_history.py",
+      "sha256": "05dd1d448827ffd52b7f0d95da08cf20814a99400f92885592883f95da038c36"
+    },
+    {
+      "path": "app/setup_chrome.py",
+      "sha256": "1c02aa6a4a2b64b0b76c4d00d289863f033d2a68d9aeb22be71220606425eede"
+    },
+    {
+      "path": "app/setup_outlook.py",
+      "sha256": "bb22e493ff283aa4e6dd9a7f9f6eec54b9bb7a8e7c757973623daa6ad7249bc8"
+    },
+    {
+      "path": "app/setup_telegram.py",
+      "sha256": "da60ccafc55910e65df6032fbc3a33c7d576629c5f91d739b673c013cffccbc4"
+    },
+    {
+      "path": "app/start_jarvis_desktop.py",
+      "sha256": "f737ccf3b42f260a772a3ea64134da0772d63e64acf7d50307bb0fe3133a2e75"
+    },
+    {
+      "path": "assembly-manifest.json",
+      "sha256": "235d823825ab10bd7c49b63aacbd8e3f5ab4999e66f6fce4ab3afdf652f14e3b"
+    },
+    {
+      "path": "baseline-v5.5/jarvis v5.5.py",
+      "sha256": "3baf3961de4a70e7e5d56b5d2efbac58e0c9e442c5b7063b035f95fd827c5aa5"
+    },
+    {
+      "path": "baseline-v5.5/jarvis_brain.py",
+      "sha256": "5d8f17e5e1d9323aee177508912658f9f4c8ce8f61c3415a37e84b9853d257a5"
+    },
+    {
+      "path": "demo.py",
+      "sha256": "5d7764a7e933725ad6e61783595d1772a9b09bd1ba470b5d6a8364470554d822"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "672761f2f00b42e83f7c76731b3236769c6914f0c679408120b08739b2de4c5a"
+    },
+    {
+      "path": "docs/VERIFICATION.md",
+      "sha256": "3f1fb86b248740ef5f666270e265b6a957f4e2bf4d8d0ba8248e0cbf4f60f2ac"
+    },
+    {
+      "path": "README.md",
+      "sha256": "35376e677f9ceaaf8a4fe13fd937a7ba4e9a1095dcac214e0f8a31251bc08ab4"
+    },
+    {
+      "path": "requirements-runtime.txt",
+      "sha256": "64beca81c099426bcb09b036c0b23712d281e63d553ae35338bf66b53cd29d8f"
+    },
+    {
+      "path": "requirements-test.txt",
+      "sha256": "be0d47c12fc8dec4c50080717973332a759cacac7b01d21fad0e1a73f6313b4b"
+    },
+    {
+      "path": "run_tests.py",
+      "sha256": "92a60485c0b5b72a3e2ccf5a99f6c50a7148ad25da7b3c9cc8decfb87bdcdd88"
+    },
+    {
+      "path": "scripts/verify_public_export.py",
+      "sha256": "1a04b66a8b3d51ed95f6d8bfa3978027c724d3281df0493ad9f52e8349327936"
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "4012cabb4c4c1834fd6effeaa5b59a492151b991b40a5e458a0ab80b9ebbd100"
+    },
+    {
+      "path": "start_v6.py",
+      "sha256": "4f9668ad945f4a41dcbe5be5dd3de3b94c897de51287e7058451a345d803893f"
+    },
+    {
+      "path": "state_adoption.py",
+      "sha256": "a6c2e833112ec1aeca29de4c30a3d8470a7d31424c3d51be9d6177507e871e68"
+    },
+    {
+      "path": "tests/run_suite.py",
+      "sha256": "4269c70aca615d3cb25d4ac15ae55f585ad46798b2266143c621383c4fed0f11"
+    },
+    {
+      "path": "tests/support.py",
+      "sha256": "acc4e136bd13f89ab38fc3e0c514d94d8c3ac5072d9f438ad428b1767c1f2225"
+    },
+    {
+      "path": "tests/test_analysis_export.py",
+      "sha256": "80864835eef5041044849f583fe928693bd09e42e7023fd806ecba61f583d9d2"
+    },
+    {
+      "path": "tests/test_analysis_reports.py",
+      "sha256": "75e1d0d759d41cba2d42f082e0ebf439d93b29854bbbc962ac0c13a593a7f79b"
+    },
+    {
+      "path": "tests/test_camera.py",
+      "sha256": "4d6f2e4cf9e92c19a1346d4cadf33a4dea2ae53031eeb06de6267fcf775b1c93"
+    },
+    {
+      "path": "tests/test_camera_vision.py",
+      "sha256": "50ab5503932cce5904978a955386f1671b43f48df4f78898efbfa45aa932141f"
+    },
+    {
+      "path": "tests/test_edith.py",
+      "sha256": "b263748adb45e50cbf12ac3bce377b27124d6281851c1bde83cbd6dc3f30968f"
+    },
+    {
+      "path": "tests/test_fenrir_adapter.py",
+      "sha256": "8c2d74a25851ac047549adc1449bfc315b39334b46a5c22a4344767a201555fc"
+    },
+    {
+      "path": "tests/test_memory_tools.py",
+      "sha256": "0d8356ee11c71092800401410dabc1038346aec473ceda067ca70517418af537"
+    },
+    {
+      "path": "tests/test_mission_collections.py",
+      "sha256": "17196bf1bbd128b2e3dd4d3f9668f2a1621fee53d72a1c1198635cd3b5751c20"
+    },
+    {
+      "path": "tests/test_native_loop.py",
+      "sha256": "2ddf980061b1ea5eedcc84ae92ee22ecf82bc141e957d950159da15dafe815cc"
+    },
+    {
+      "path": "tests/test_remote_camera.py",
+      "sha256": "f2e41bda79936661d91e3c08b82708771e5f00b24fbd85bbdaedbd76d9cbf2d2"
+    },
+    {
+      "path": "tests/test_report_delivery.py",
+      "sha256": "8d01f5b1f455971b8c64b4f361b8592ab68e4cfd3f93bf183334bda9c0c5b67f"
+    },
+    {
+      "path": "tests/test_sentinel_delegation.py",
+      "sha256": "d05c9ce5057acd715a14f8d861caa0790167c5db755b74833c67efb9772c60f1"
+    },
+    {
+      "path": "tests/test_sentinel_history.py",
+      "sha256": "3d5ad51e731238595314078c536bc45e13ad26286ad12370a3b140e7b37e8165"
+    },
+    {
+      "path": "tests/test_sentinel_inspection.py",
+      "sha256": "0302a07962917dfd5a43f4f02ff330de34573aecb5284087b5f8523ff1d9c8bb"
+    },
+    {
+      "path": "tests/test_state_adoption.py",
+      "sha256": "86893ccb6faa080ce85e9518f1d8e2ac3974d9e0c7b280227827a6c4bd255fdb"
+    },
+    {
+      "path": "tests/test_telegram.py",
+      "sha256": "b9ef94ccf27d9adff180ee6e230087258da0ce8acb2a4a05b860f50b25590d34"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "8a4336dd1e936b862cc39ea213e8194a2d834eb9c27a5c568e3cdd71e51b5361"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+**/config/
+**/*token_cache*
+**/.cache*
+**/.msal*
+fenrir-runtime.json
+organization-manifest.json
+STATE_ADOPTION_APPROVED.json
+# Private state, generated observations, exports and recovery
+runtime/
+captures/
+app/Documents/
+**/data/
+**/*-data/
+**/backups/
+adoption-backup-*/
+recovery/
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.log
+*.pcap
+*.pcapng
+*.pem
+*.key
+*.p12
+*.pfx
+# Models and environments
+*.onnx
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.wav
+*.mp3
+*.mp4
+*.jpg
+*.jpeg
+*.png
+.venv/
+venv/
+camera-deps/
+models/
+# Build/test output
+**/__pycache__/
+*.py[cod]
+.test-tmp/
+test-results/
+verification/
+*.lock
+.DS_Store

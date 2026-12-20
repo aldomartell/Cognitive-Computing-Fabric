@@ -1,0 +1,21 @@
+# Versions present in the verified Windows development environment.
+# Fresh installation in a clean environment remains to be tested.
+-r requirements-test.txt
+anthropic==1.4.0
+faster-whisper==1.2.1
+Flask==3.1.3
+PySide6==6.11.2
+comtypes==1.4.16
+pycaw==20251023
+opencv-python  # optional distribution/version must be verified before full desktop setup
+pydub==0.25.1
+pypdf==6.19.0
+msal==1.39.0
+msal-extensions==1.3.1
+openwakeword==0.6.0
+piper-tts==1.8.0
+silero-vad==6.2.1
+torch==2.14.0
+spotipy==2.26.0
+send2trash==2.1.0
+winshell==0.6
