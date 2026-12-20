@@ -1,7 +1,8 @@
 # J.A.R.V.I.S. v6.0
 
-### Intelligent Personal Assistant, Windows Automation & Defensive Security Platform
+### Intelligent Personal Assistant, Windows Automation Defensive Security Platform, & Future Robotics
 
+**One Intelligence. Multiple Interfaces. A Connected Physical and Digital World.**
 **Developed by [Aldo Martell](https://github.com/aldomartell)**
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
@@ -10,11 +11,23 @@
 ![Tests](https://img.shields.io/badge/Offline_Tests-257_Passed-success)
 ![Status](https://img.shields.io/badge/Status-Active_Development-blue)
 
-J.A.R.V.I.S. is an ongoing personal engineering project exploring the intersection of artificial intelligence, cybersecurity, networking, operating systems and automation.
+## The Vision
 
-What began as a simple Python voice assistant powered by a local language model has evolved into a modular computing platform capable of interacting with the operating system, analyzing network activity, managing persistent workflows and communicating across devices.
+Inspired by the fictional artificial intelligence of Iron Man, JARVIS is my long-term engineering initiative to build a persistent, intelligent computing ecosystem that connects artificial intelligence, cybersecurity, networking, operating systems and physical hardware.
 
-The central engineering challenge is building an intelligent assistant that can perform useful tasks while maintaining user control, protecting sensitive information and recovering predictably from failures.
+The project began with a simple question:
+
+> What would it take to engineer a personal artificial intelligence that could understand me, interact with my computing environment, protect my infrastructure and eventually operate in the physical world?
+
+My long-term objective is to develop a centralized, always-on intelligence hosted on my own home server, securely accessible from anywhere in the world through computers, smartphones, Raspberry Pi robots, embedded devices and future wearable technology.
+
+JARVIS will progressively develop the ability to understand my routines, retain approved knowledge, monitor systems, assist with engineering projects and independently execute and verify authorized tasks while preserving human oversight.
+
+## Current Implementation — Version 6.0
+
+JARVIS currently operates as a modular Windows-based AI assistant featuring natural voice interaction, persistent memory, computer vision, defensive network diagnostics, remote communication, operating system automation and persistent background workflows.
+
+The current implementation establishes the software foundation for future distributed computing and robotics development.
 
 ---
 
@@ -468,7 +481,44 @@ The desktop launcher expects existing local state. A reproducible first-run inst
 The offline demonstration is the recommended starting point for evaluating the project.
 
 ---
+## Long-Term System Architecture
 
+```mermaid
+flowchart TD
+    A[Centralized AI Home Server]
+
+    A --> B[JARVIS - Intelligence and Orchestration]
+    A --> C[SENTINEL - Cybersecurity]
+    A --> D[EDITH - Vision and Electronics]
+
+    B --> E[Desktop Workstation]
+    B --> F[Mobile and Remote Access]
+    B --> G[Raspberry Pi Companion Robot]
+    B --> H[Smart Home and IoT]
+    B --> I[Wearable AI Glasses]
+
+    C --> J[Network and Infrastructure Monitoring]
+    D --> K[Cameras and Embedded Sensors]
+
+    A --> L[Persistent Memory and Knowledge]
+    A --> M[Secure Device Communication]
+```
+
+*Conceptual target architecture. Server deployment, physical robotics and wearable integration are future development milestones.*
+
+## Development Roadmap
+
+| Phase | Engineering Focus | Status |
+|---|---|---|
+| I | Voice recognition and conversational AI | ✅ Implemented |
+| II | Operating system automation and API integrations | ✅ Implemented |
+| III | Persistent memory and background workflows | ✅ Implemented |
+| IV | Defensive cybersecurity and computer vision | ✅ Initial implementation |
+| V | Raspberry Pi companion robot and embedded electronics | 🔜 Planned |
+| VI | Centralized AI server and secure distributed architecture | 📋 Planned |
+| VII | Wearable computing and intelligent home infrastructure | 📋 Long-term research |
+
+---
 ## Future Development
 
 ### Cybersecurity & Networking
