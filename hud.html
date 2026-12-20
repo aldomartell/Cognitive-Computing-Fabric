@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>J.A.R.V.I.S.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+*{box-sizing:border-box}
+:root{
+  --cyan:#4ee7ff;
+  --cyan-soft:rgba(78,231,255,.35);
+  --pink:#ff3fc7;
+  --pink-soft:rgba(255,63,199,.35);
+  --bg:#03040d;
+}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:#e8f7ff;font-family:Inter,Arial,sans-serif}
+body{
+  perspective:1400px;
+  background:
+    radial-gradient(circle at 38% 45%,rgba(255,63,199,.10),transparent 30%),
+    radial-gradient(circle at 62% 55%,rgba(0,200,255,.14),transparent 32%),
+    radial-gradient(circle at 50% 50%,rgba(40,10,60,.12),transparent 60%),
+    var(--bg);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.20;
+  background:
+    linear-gradient(rgba(70,215,255,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,63,199,.06) 1px,transparent 1px);
+  background-size:60px 60px;
+  transform:perspective(700px) rotateX(62deg) scale(1.8);
+  transform-origin:50% 100%;
+  mask-image:linear-gradient(to top,black,transparent 72%);
+}
+body:after{
+  content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(circle,transparent 45%,rgba(0,0,0,.80) 100%);
+}
+
+.hud{position:relative;width:100%;height:100%;padding:26px 32px;transform-style:preserve-3d}
+.top{position:relative;z-index:20;display:flex;justify-content:space-between;align-items:flex-start}
+.brand{font:600 23px Orbitron;letter-spacing:7px;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 20px rgba(160,150,255,.4);filter:drop-shadow(0 0 8px rgba(78,231,255,.4))}
+.brand small{display:block;margin-top:7px;font:10px Inter;letter-spacing:3px;color:#8898b8}
+.clock{text-align:right;font:500 18px Orbitron;letter-spacing:2px;color:#bcefff;text-shadow:0 0 12px #138aa9}
+.clock span{display:block;margin-top:5px;font:10px Inter;letter-spacing:3px;color:#557b85}
+
+.main{
+  height:calc(100% - 120px);display:grid;grid-template-columns:minmax(260px,1fr) 560px minmax(260px,1fr);
+  align-items:center;gap:28px;position:relative;z-index:5;transform-style:preserve-3d
+}
+.side{height:480px;display:flex;flex-direction:column;gap:15px;transform-style:preserve-3d}
+.side.left{transform:translateZ(45px) rotateY(4deg)}
+.side.right{transform:translateZ(45px) rotateY(-4deg)}
+
+.panel{
+  position:relative;padding:17px 18px;border:1px solid rgba(75,214,255,.30);
+  background:linear-gradient(145deg,rgba(4,25,36,.72),rgba(15,4,26,.5));
+  box-shadow:0 0 28px rgba(0,185,255,.08),inset 0 0 25px rgba(0,170,255,.035);
+  backdrop-filter:blur(10px);
+  transform-style:preserve-3d;
+  transition:.3s;
+}
+.panel:hover{transform:translateZ(18px);border-color:rgba(255,120,220,.6);box-shadow:0 0 35px rgba(255,63,199,.16),inset 0 0 25px rgba(0,190,255,.06)}
+.panel:before,.panel:after{content:"";position:absolute;pointer-events:none}
+.panel:before{left:0;top:0;width:70px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 12px var(--cyan)}
+.panel:after{right:0;bottom:0;width:45px;height:1px;background:var(--pink)}
+.label{font:10px Orbitron;letter-spacing:2px;color:#8ba0c4;margin-bottom:13px}
+.value{font:600 18px Orbitron;color:#c0f5ff;text-shadow:0 0 10px rgba(78,218,255,.35)}
+.row{display:flex;justify-content:space-between;align-items:center;margin:10px 0;font-size:11px;color:#8496b0}
+.row b,.row span:last-child{color:var(--cyan)}
+.bar{height:3px;background:#150c22;margin-top:6px;overflow:hidden;border-radius:2px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink));box-shadow:0 0 12px var(--cyan);transition:width .6s}
+
+/* ACTION LOG */
+.log-panel{flex:1;display:flex;flex-direction:column;min-height:0}
+.log-list{flex:1;overflow-y:auto;display:flex;flex-direction:column-reverse;gap:8px;padding-right:4px}
+.log-list::-webkit-scrollbar{width:3px}
+.log-list::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:2px}
+.log-entry{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10px;padding:6px 8px;border-left:2px solid var(--pink);
+  background:rgba(255,63,199,.05);color:#cfe0ff;letter-spacing:.5px;
+  animation:logIn .3s ease;
+}
+.log-entry .t{color:#6f84a8;font-size:9px;margin-right:8px;white-space:nowrap}
+.log-entry .tool{color:var(--cyan);font:9px Orbitron;letter-spacing:1px}
+@keyframes logIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:translateX(0)}}
+.log-empty{font-size:10px;color:#556680;text-align:center;padding:20px 0;letter-spacing:1px}
+
+.core{
+  height:560px;position:relative;display:flex;align-items:center;justify-content:center;
+  transform-style:preserve-3d;transform:translateZ(100px)
+}
+.core:before{
+  content:"";position:absolute;width:420px;height:90px;bottom:45px;
+  background:radial-gradient(ellipse,rgba(0,202,255,.28),rgba(255,63,199,.14) 60%,transparent 75%);
+  filter:blur(10px);transform:rotateX(72deg) translateZ(-80px)
+}
+.holoBase{
+  position:absolute;width:290px;height:75px;bottom:58px;border:1px solid rgba(75,221,255,.55);
+  border-radius:50%;box-shadow:0 0 25px rgba(0,205,255,.22),inset 0 0 25px rgba(255,63,199,.1);
+  transform:rotateX(72deg) translateZ(-10px);background:rgba(0,170,230,.035)
+}
+.holoBase:before,.holoBase:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px dashed rgba(81,220,255,.42)}
+.holoBase:after{inset:25px;border-style:solid;opacity:.5}
+
+.ring{position:absolute;border-radius:50%;transform-style:preserve-3d}
+.r1{width:465px;height:465px;border:1px solid rgba(66,216,255,.18);animation:spin 25s linear infinite}
+.r1:before,.r1:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid transparent;border-top-color:var(--cyan);border-left-color:rgba(66,216,255,.22)}
+.r1:after{inset:18px;border-top-color:transparent;border-right-color:var(--pink);transform:rotate(105deg)}
+.r2{width:395px;height:395px;border:1px dashed rgba(255,63,199,.28);animation:spinReverse 17s linear infinite}
+.r2:before{content:"";position:absolute;left:50%;top:-18px;width:3px;height:35px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.r3{width:325px;height:325px;border:1px solid rgba(97,236,255,.55);box-shadow:0 0 45px rgba(0,205,255,.12),inset 0 0 30px rgba(255,63,199,.08);animation:pulse 2.5s ease-in-out infinite}
+.r4{width:255px;height:255px;border:2px solid rgba(255,120,220,.32);box-shadow:0 0 45px rgba(0,196,255,.13)}
+.arc{position:absolute;width:500px;height:500px;border-radius:50%;border:2px solid transparent;border-top-color:var(--cyan);border-right-color:rgba(255,63,199,.22);animation:spin 9s linear infinite}
+.arc2{position:absolute;width:430px;height:430px;border-radius:50%;border:1px solid transparent;border-bottom-color:var(--pink);border-left-color:rgba(50,205,255,.3);animation:spinReverse 7s linear infinite}
+
+.orb{
+  width:165px;height:165px;border-radius:50%;position:absolute;z-index:4;
+  background:
+    radial-gradient(circle at 35% 30%,#fff 0 2%,#8be9ff 6%,var(--cyan) 18%,#a63bd8 42%,#1a0a2e 60%,transparent 72%);
+  box-shadow:0 0 35px var(--cyan),0 0 90px rgba(255,63,199,.35),inset -20px -20px 35px rgba(0,0,0,.75);
+  animation:orbFloat 3s ease-in-out infinite;
+  transition:box-shadow .2s ease;
+}
+.orb:before{
+  content:"";position:absolute;inset:-18px;border-radius:50%;
+  border:1px solid rgba(255,150,230,.55);box-shadow:0 0 22px rgba(255,63,199,.35);
+}
+.orb:after{
+  content:"";position:absolute;left:-45px;right:-45px;top:50%;height:34px;
+  border:2px solid rgba(93,229,255,.5);border-left-color:transparent;border-right-color:transparent;
+  border-radius:50%;transform:rotate(-17deg);box-shadow:0 0 12px rgba(64,218,255,.45)
+}
+.orbCore{position:absolute;inset:52px;border:2px solid #ffe0f7;transform:rotate(45deg);box-shadow:0 0 18px var(--pink);clip-path:polygon(50% 0,100% 35%,80% 100%,20% 100%,0 35%)}
+
+.coreText{position:absolute;z-index:7;top:198px;text-align:center;pointer-events:none;width:100%}
+.coreText .j{font:600 25px Orbitron;letter-spacing:6px;text-shadow:0 0 16px var(--cyan);background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.state{margin-top:8px;font:10px Orbitron;letter-spacing:4px;color:#67def4;transition:color .3s}
+.mic{
+  margin:18px auto 0;width:46px;height:46px;border:1px solid rgba(108,233,255,.7);
+  border-radius:50%;display:grid;place-items:center;background:rgba(0,130,170,.08);
+  box-shadow:0 0 25px rgba(0,208,255,.2)
+}
+.mic:before{content:"";width:11px;height:18px;border:2px solid #78edff;border-radius:9px}
+
+/* LISTENING state -- calmer cyan pulse */
+.listening .orb{box-shadow:0 0 55px var(--cyan),0 0 130px rgba(78,231,255,.55);animation:orbListen .65s ease-in-out infinite alternate}
+.listening .r3{border-color:#9cf4ff;box-shadow:0 0 70px rgba(0,220,255,.45)}
+.listening .state{color:var(--cyan)}
+
+/* SPEAKING state -- dramatic pink/cyan alternating pulse + bigger scale swing */
+.speaking .orb{animation:orbSpeak .28s ease-in-out infinite alternate}
+.speaking .r3{animation:pulseSpeak .5s ease-in-out infinite alternate}
+.speaking .r1,.speaking .r2,.speaking .arc,.speaking .arc2{animation-duration:4s}
+.speaking .state{color:var(--pink)}
+
+.chat{
+  position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) translateZ(60px);
+  width:820px;max-width:92vw;text-align:center;z-index:15
+}
+.msg-user{min-height:14px;margin-bottom:8px;font-size:11px;color:#7488a8;letter-spacing:.5px}
+.msg-jarvis{
+  min-height:26px;font-size:17px;line-height:1.5;color:#eafcff;
+  text-shadow:0 0 16px rgba(78,218,255,.45);
+  font-family:'Inter',sans-serif;font-weight:500;
+  padding:10px 18px;border-top:1px solid rgba(255,63,199,.25);border-bottom:1px solid rgba(78,231,255,.25);
+}
+.cursor{display:inline-block;width:6px;height:15px;background:var(--pink);animation:blink 1s infinite;margin-left:4px;vertical-align:-2px}
+
+.bottom{position:absolute;left:32px;right:32px;bottom:22px;display:flex;justify-content:space-between;z-index:20}
+.status{font:9px Orbitron;letter-spacing:2px;color:#6f84a8}
+.status b{color:var(--cyan)}
+.commands{display:flex;gap:8px}
+.cmd{font:8px Orbitron;letter-spacing:1px;border:1px solid rgba(255,120,220,.25);padding:7px 10px;color:#8090b0;background:rgba(15,4,26,.4)}
+
+.scanline{position:fixed;left:0;right:0;top:-10%;height:1px;background:linear-gradient(90deg,var(--cyan),var(--pink));opacity:.25;box-shadow:0 0 12px rgba(255,63,199,.3);animation:scan 7s linear infinite;z-index:50;pointer-events:none}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+@keyframes pulse{50%{transform:scale(1.035);opacity:.72}}
+@keyframes pulseSpeak{to{transform:scale(1.09);opacity:.55;box-shadow:0 0 90px rgba(255,63,199,.5)}}
+@keyframes orbFloat{50%{transform:translateY(-9px)}}
+@keyframes orbListen{to{transform:scale(1.055)}}
+@keyframes orbSpeak{
+  0%{transform:scale(1);box-shadow:0 0 40px var(--cyan),0 0 100px rgba(78,231,255,.5)}
+  100%{transform:scale(1.14);box-shadow:0 0 70px var(--pink),0 0 160px rgba(255,63,199,.65)}
+}
+@keyframes blink{50%{opacity:0}}
+@keyframes scan{to{top:110%}}
+
+@media(max-width:1050px){
+  .main{grid-template-columns:1fr 480px 1fr;gap:5px}
+  .side{transform:none!important}.core{transform:translateZ(40px) scale(.9)}
+}
+@media(max-width:850px){
+  .side{display:none}.main{display:block;height:calc(100% - 100px)}
+  .core{height:75vh;transform:scale(.8)}.chat{bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+<div class="hud" id="hud">
+  <div class="top">
+    <div>
+      <div class="brand">J.A.R.V.I.S.</div>
+      <small>JUST A RATHER VERY INTELLIGENT SYSTEM</small>
+    </div>
+    <div class="clock"><div id="time">--:--:--</div><span id="date">--</span></div>
+  </div>
+
+  <div class="main">
+    <div class="side left">
+      <div class="panel">
+        <div class="label">SYSTEM TELEMETRY</div>
+        <div class="row"><span>CPU</span><b id="cpu">--%</b></div><div class="bar"><div class="fill" id="cpuBar"></div></div>
+        <div class="row"><span>MEMORY</span><b id="ram">--%</b></div><div class="bar"><div class="fill" id="ramBar"></div></div>
+        <div class="row"><span>DISK</span><b id="disk">--%</b></div><div class="bar"><div class="fill" id="diskBar"></div></div>
+      </div>
+      <div class="panel">
+        <div class="label">NEURAL CORE</div>
+        <div class="value">CLAUDE / LOCAL AI</div>
+        <div class="row"><span>WHISPER</span><span>● ONLINE</span></div>
+        <div class="row"><span>PIPER TTS</span><span>● ONLINE</span></div>
+        <div class="row"><span>WAKE WORD</span><span>● ARMED</span></div>
+      </div>
+    </div>
+
+    <div class="core">
+      <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div>
+      <div class="arc"></div><div class="arc2"></div>
+      <div class="holoBase"></div>
+      <div class="orb"><div class="orbCore"></div></div>
+
+      <div class="coreText">
+        <div class="j">J.A.R.V.I.S.</div>
+        <div class="state" id="state">STANDBY</div>
+        <div class="mic"></div>
+      </div>
+
+      <div class="chat">
+        <div class="msg-user" id="userMsg"></div>
+        <div class="msg-jarvis" id="jarvisMsg">Systems ready, sir.<span class="cursor"></span></div>
+      </div>
+    </div>
+
+    <div class="side right">
+      <div class="panel log-panel">
+        <div class="label">ACTION LOG</div>
+        <div class="log-list" id="logList">
+          <div class="log-empty">NO ACTIONS YET</div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="label">LOCATION</div>
+        <div class="value">LOCATION NOT CONFIGURED</div>
+        <div class="row"><span>VOICE INTERFACE</span><span>ACTIVE</span></div>
+        <div class="row"><span>FLASK HUD</span><span>RUNNING</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="status">CORE STATUS: <b id="bottomState">OPERATIONAL</b></div>
+    <div class="commands"><div class="cmd">HEY JARVIS</div><div class="cmd">VOICE ACTIVE</div><div class="cmd">LOCAL MEMORY</div></div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+let lastLogSignature = "";
+
+function clock(){
+  const d=new Date();
+  $('time').textContent=d.toLocaleTimeString([], {hour12:false});
+  $('date').textContent=d.toLocaleDateString([], {weekday:'long',year:'numeric',month:'short',day:'2-digit'}).toUpperCase();
+}
+setInterval(clock,1000);clock();
+
+function setBar(id,val){$(id).style.width=Math.max(0,Math.min(100,Number(val)||0))+'%';}
+
+function renderLog(entries){
+  if(!entries || entries.length===0){
+    $('logList').innerHTML = '<div class="log-empty">NO ACTIONS YET</div>';
+    return;
+  }
+  const signature = entries.map(e=>e.time+e.tool).join('|');
+  if(signature === lastLogSignature) return;
+  lastLogSignature = signature;
+
+  $('logList').innerHTML = entries.map(e=>
+    `<div class="log-entry"><span><span class="t">${e.time}</span><span class="tool">${e.tool.toUpperCase()}</span></span></div>`
+  ).join('');
+}
+
+async function poll(){
+  try{
+    const r=await fetch('/status',{cache:'no-store'});
+    const d=await r.json();
+    const state=d.state||'sleeping';
+
+    $('hud').classList.remove('listening','speaking');
+    if(state==='listening'||state==='speaking') $('hud').classList.add(state);
+
+    const names={sleeping:'STANDBY',listening:'LISTENING',speaking:'SPEAKING'};
+    $('state').textContent=names[state]||state.toUpperCase();
+    $('bottomState').textContent=names[state]||'OPERATIONAL';
+
+    if(d.stats){
+      $('cpu').textContent=Math.round(d.stats.cpu||0)+'%';setBar('cpuBar',d.stats.cpu);
+      $('ram').textContent=Math.round(d.stats.ram||0)+'%';setBar('ramBar',d.stats.ram);
+      $('disk').textContent=Math.round(d.stats.disk||0)+'%';setBar('diskBar',d.stats.disk);
+    }
+
+    if(d.new_user) $('userMsg').textContent='YOU: '+d.new_user;
+    if(d.new_jarvis) $('jarvisMsg').innerHTML=d.new_jarvis+'<span class="cursor"></span>';
+
+    renderLog(d.action_log);
+  }catch(e){}
+}
+setInterval(poll,350);poll();
+</script>
+</body>
+</html>

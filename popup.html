@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JARVIS Chrome</title><link rel="stylesheet" href="popup.css"></head>
+<body><main>
+  <div class="eyebrow">YOUR BROWSER COMPANION</div>
+  <h1>J.A.R.V.I.S.</h1>
+  <p id="status" role="status">Checking connection…</p>
+  <label for="token">Pairing code</label>
+  <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="From setup_chrome.py">
+  <button id="save">Save and connect</button>
+  <button id="reading" class="secondary">Enable reading web pages</button>
+  <button id="disable" class="secondary">Disable page reading</button>
+  <p class="note">Tab control works without page reading. When enabled, requested page text is sent to your local JARVIS and may be sent to its AI provider.</p>
+  <button id="disconnect" class="quiet">Forget pairing</button>
+  <p id="message" role="status"></p>
+</main><script src="popup.js"></script></body></html>
