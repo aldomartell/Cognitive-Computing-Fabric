@@ -1,6 +1,6 @@
 # J.A.R.V.I.S. v6.0
 
-### Intelligent Personal Assistant, Windows Automation Defensive Security Platform, & Future Robotics
+### Intelligent Personal Assistant, Windows Automation, Defensive Security Platform, & Future Robotics
 
 **One Intelligence. Multiple Interfaces. A Connected Physical and Digital World.**
 **Developed by [Aldo Martell](https://github.com/aldomartell)**
