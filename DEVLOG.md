@@ -2,7 +2,26 @@
 This file is a record of how this project came together — the learning process, the problems I ran into, and where I want to take it.
 
 ---
+## December 19, 2026 — JARVIS v6.0
 
+JARVIS evolved from a voice assistant using Ollama, Google
+Speech Recognition and Edge TTS into a modular Python
+personal assistant and automation platform.
+
+Major additions:
+- Local speech recognition, wake-word detection and interruptions.
+- Claude model routing and controlled tool execution.
+- Approved SQLite memory and persistent report workflows.
+- Outlook, Chrome, Spotify and Telegram integrations.
+- Camera analysis through EDITH.
+- Defensive system and network observations through Sentinel.
+- 257 passing offline regression tests across 16 suites.
+
+Published a sanitized source snapshot with documentation,
+tests and a credential-free demo. Reproducible full desktop
+installation and broader live acceptance remain ongoing work.
+
+The original v1 implementation is preserved in legacy/v1/.
 ## Why J.A.R.V.I.S.
 
 I've been an Iron Man fan for a long time. Not just the movies — the idea of a system that knows you, talks to you, and actually helps you think. J.A.R.V.I.S. in the films isn't just a voice assistant, it's an extension of Tony's mind. That stuck with me.
