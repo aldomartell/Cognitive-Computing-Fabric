@@ -584,8 +584,6 @@ Model weights are not distributed with this repository. No license has been sele
 **Aldo Martell**
 
 Computer Science Student  
-Baruch College — City University of New York  
-Expected Graduation: 2027
 
 **Professional Interests**
 
