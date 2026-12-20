@@ -1,6 +1,6 @@
 # J.A.R.V.I.S. — v6.0 | Personal Assistant & Automation Platform
 
-**Author: Aldo Martell** · Python · Windows desktop · SQLite · Claude tool orchestration
+**Author: Aldo Martell** · Python · Windows desktop · SQLite
 
 JARVIS is an ongoing systems engineering project exploring how a personal AI assistant can interact with applications, files, cameras and external services while keeping consequential actions under explicit user control.
 
