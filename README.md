@@ -3,6 +3,7 @@
 ### Intelligent Personal Assistant, Windows Automation, Defensive Security Platform, & Future Robotics
 
 **One Intelligence. Multiple Interfaces. A Connected Physical and Digital World.**
+
 **Developed by [Aldo Martell](https://github.com/aldomartell)**
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
