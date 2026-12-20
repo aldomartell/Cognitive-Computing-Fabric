@@ -1,4 +1,4 @@
-# J.A.R.V.I.S. — Personal Assistant & Automation Platform
+# J.A.R.V.I.S. — v6.0 | Personal Assistant & Automation Platform
 
 **Author: Aldo Martell** · Python · Windows desktop · SQLite · Claude tool orchestration
 
