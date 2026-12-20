@@ -1,1 +1,3 @@
 * text eol=lf
+# Preserve the original Windows line endings of the archived v1 source.
+legacy/v1/** -text

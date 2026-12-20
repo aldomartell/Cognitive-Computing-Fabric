@@ -90,6 +90,8 @@ Public-copy configuration changes:
 ```text
 app/                    Assistant modules, desktop UI and Chrome extension
 baseline-v5.5/          Two sanitized historical source fixtures used by regression tests
+legacy/v1/              Original JARVIS v1 voice assistant
+DEVLOG.md               Development history from v1 to v6
 tests/                  Offline regression suites and synthetic fixtures
 docs/                   Architecture, verification and public-export review
 scripts/                Public-export verification helper

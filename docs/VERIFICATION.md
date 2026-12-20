@@ -24,4 +24,4 @@ py scripts/verify_public_export.py
 
 Install `requirements-test.txt` first if the test dependencies are absent. The public verifier checks this export against `PUBLIC_EXPORT_MANIFEST.json`; intentional source updates require review and a new manifest. Generated synthetic test output is excluded from its inventory.
 
-No Git history, credentials, existing account configuration, voice models, personal captures, original runtime databases or backups were included. No GitHub publication was performed.
+The v6 export excludes credentials, account settings, voice models, personal captures, runtime databases and backups. The repository inventory also covers the existing development log and archived v1 source. The verifier checks the working files only. It does not scan commit history or author metadata.
