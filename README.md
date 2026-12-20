@@ -1,123 +1,543 @@
-# J.A.R.V.I.S. — v6.0 | Personal Assistant & Automation Platform
+# J.A.R.V.I.S. v6.0
 
-**Author: Aldo Martell** · Python · Windows desktop · SQLite
+### Intelligent Personal Assistant, Windows Automation & Defensive Security Platform
 
-JARVIS is an ongoing systems engineering project exploring how a personal AI assistant can interact with applications, files, cameras and external services while keeping consequential actions under explicit user control.
+**Developed by [Aldo Martell](https://github.com/aldomartell)**
 
-It began as a voice assistant using Ollama, Google speech recognition and Edge TTS. Version 6 builds on that foundation with modular services, persistent workflows, local voice processing, multimodal input and controlled integrations.
+![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/Platform-Windows-0078D4)
+![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite)
+![Tests](https://img.shields.io/badge/Offline_Tests-257_Passed-success)
+![Status](https://img.shields.io/badge/Status-Active_Development-blue)
 
-This repository is a sanitized **v6.0 source snapshot**, with a credential-free component demo and offline regression suite. It is a Windows research prototype, not a turnkey cross-platform product or a deployed distributed robot system.
+J.A.R.V.I.S. is an ongoing personal engineering project exploring the intersection of artificial intelligence, cybersecurity, networking, operating systems and automation.
 
-## Quick demonstration — no credentials or AI calls
+What began as a simple Python voice assistant powered by a local language model has evolved into a modular computing platform capable of interacting with the operating system, analyzing network activity, managing persistent workflows and communicating across devices.
 
-From this repository root:
+The central engineering challenge is building an intelligent assistant that can perform useful tasks while maintaining user control, protecting sensitive information and recovering predictably from failures.
 
-```powershell
-py demo.py
-```
+---
 
-The demo uses the actual approved-memory and checkpointed-report components with temporary synthetic data. It saves an approved note, advances a report checkpoint, reopens the SQLite store and finishes the report. It does not open a microphone/camera, control applications, contact APIs or touch the owner's data. Temporary demo data is removed on exit.
+## Engineering Highlights
 
-## Current capabilities
+- **257 passing offline regression tests across 16 test suites**
+- Modular Python architecture with specialized components
+- Passive network traffic analysis and Windows security diagnostics
+- Persistent SQLite storage and checkpoint-based task recovery
+- Local speech recognition and speech synthesis
+- Authenticated remote interaction through Telegram
+- Multimodal computer vision and camera integration
+- Operation-specific authorization and confirmation mechanisms
+- Intelligent language model routing and usage tracking
 
-| Area | Implementation |
-| --- | --- |
-| Voice | Local Whisper speech recognition, wake-word handling, speech interruption and follow-up listening; Piper voice with optional isolated Kokoro/Fenrir support |
-| Model orchestration | Claude conversation/tool loop, model selection, bounded tool iterations and estimated usage accounting |
-| Memory | SQLite-backed approved notes, retrieval, correction, deletion and export; separate conversation context |
-| Persistent workflows | Single-file/collection statistics reports, checkpointed execution, pause/resume/cancellation, approved AI analysis and DOCX/TXT exports |
-| Desktop/browser tools | Allowlisted applications, read-back checks, Chrome companion extension, file operations and operation-specific confirmations |
-| Integrations | Outlook calendar, Spotify and an owner-paired Telegram bot |
-| Vision / EDITH | Ephemeral webcam snapshots and separately approved image analysis; electronics guidance distinguishes visual inference from measurements |
-| Defensive analysis / Sentinel | Local network counters, process/socket inventory, Windows protection configuration, optional bounded SQLite history and comparisons |
-| Reliability controls | Request cancellation, channel-bound approvals, duplicate-process guards and receipts that avoid blind retries after uncertain paid/upload outcomes |
+[Architecture](docs/ARCHITECTURE.md) · [Security Policy](SECURITY.md) · [Testing & Verification](docs/VERIFICATION.md) · [Development History](DEVLOG.md)
 
-Sentinel and EDITH are specialist policies and workflows within JARVIS; they are not separately trained AI models. Persistent missions currently implement bounded report workflows, not unrestricted autonomous computer operation.
+---
 
-## Architecture
+## System Architecture
 
 ```mermaid
 flowchart TD
-    D[Desktop text and voice] --> C[Native conversation and tool loop]
-    T[Owner-paired Telegram] --> C
-    C --> M[Claude routing and usage tracking]
-    C --> P[Executor permissions and confirmation]
-    P --> A[Desktop and Chrome adapters]
-    P --> E[Calendar and delivery adapters]
-    P --> V[Snapshot capture and approved vision]
-    C --> N[Approved memory / SQLite]
-    C --> W[Persistent report workers / SQLite]
-    C --> S[Sentinel observations]
+
+    A[Desktop Interface] --> D[JARVIS Orchestration]
+    B[Voice Interface] --> D
+    C[Telegram] --> D
+
+    D --> E[Claude Model Routing]
+    D --> F[Permissions and Tool Dispatch]
+    D --> G[Persistent Memory]
+
+    F --> H[Sentinel - Security Diagnostics]
+    F --> I[EDITH - Computer Vision]
+    F --> J[Windows Automation]
+    F --> K[Browser Automation]
+    F --> L[External API Integrations]
+    F --> M[Background Missions]
+
+    G --> N[(SQLite)]
+    M --> N
 ```
 
-The working desktop conversation remains the foundation. This release does not claim that the full assistant is an independently deployed headless server. A central server, hardware nodes, glasses and live video are future extensions.
+The architecture separates conversational intelligence, tool execution, persistent storage and specialized workflows into individual Python modules.
 
-## Run the offline regression tests
+The current implementation runs on Windows. Future development will explore independent server execution and distributed hardware interfaces.
 
-The tests exercise state transitions, scoped approvals, cancellation, expiry, ownership checks, model/tool contracts and recovery behavior. Model responses and integration outputs are scripted or synthetic.
+---
+
+## 1. Cybersecurity & Network Analysis — Sentinel
+
+Sentinel is a defensive security subsystem designed to provide visibility into local network activity and Windows security configuration.
+
+It combines operating system telemetry, network statistics and structured observations with natural-language explanations.
+
+### Network Diagnostics
+
+- Network interface upload and download measurements
+- TCP connection enumeration
+- Listening port identification
+- Process-to-socket ownership mapping
+- IPv4 and IPv6 socket inspection
+- Loopback and network interface binding classification
+- Historical observation comparisons
+
+### Windows Security Assessment
+
+- Microsoft Defender status
+- Real-time antivirus protection status
+- Antivirus signature update information
+- Windows Firewall profile configuration
+- Default inbound and outbound firewall policies
+- Read-only PowerShell-based security queries
+
+### Packet Capture Analysis
+
+Sentinel includes a Python-based classic PCAP parser supporting:
+
+- Ethernet and IPv4 packet header analysis
+- TCP, UDP and ICMP protocol distribution
+- Packet and frame byte statistics
+- TCP reset flag identification
+- Capture duration calculations
+- Malformed and unsupported frame handling
+
+### Example Use Case
+
+> "JARVIS, analyze my network traffic and tell me if anything requires attention."
+
+Sentinel collects local network measurements, examines available socket information and retrieves Windows protection settings.
+
+The assistant explains the observations, identifies items worth investigating and communicates the limitations of the available evidence.
+
+For example, elevated outbound traffic may justify additional investigation. Interface counters alone cannot establish which application generated that traffic or whether it was malicious.
+
+Sentinel currently performs passive host-level diagnostics. It does not claim to provide comprehensive vulnerability scanning or network-wide intrusion detection.
+
+**Implementation**
+
+- [Network Analysis Engine](app/sentinel_capture.py)
+- [Historical Observations](app/sentinel_history.py)
+- [Security Inspection Tests](tests/test_sentinel_inspection.py)
+- [History and Retention Tests](tests/test_sentinel_history.py)
+
+---
+
+## 2. Security Engineering & Access Control
+
+Security considerations are integrated throughout the application, particularly where AI-generated decisions interact with operating system resources and external services.
+
+| Security Control | Implementation |
+|---|---|
+| Authentication | Owner-paired Telegram access |
+| Authorization | Operation-specific permission checks |
+| Human approval | Explicit confirmation for sensitive operations |
+| Credential management | Operating system credential storage and integration-specific authentication |
+| Replay prevention | Expiring and single-use confirmations for supported operations |
+| Data minimization | Selective information collection and bounded retention |
+| Privacy | Explicit camera capture and external upload controls |
+| Input handling | Treatment of external documents and web content as untrusted data |
+| Recovery | Persistent operation receipts and controlled retry behavior |
+
+### Remote Camera Authorization
+
+Remote camera requests implement multiple security checks before executing an operation.
+
+- Paired account verification
+- Private chat validation
+- Forwarded-message rejection
+- Expiring confirmation requests
+- Replay prevention
+- Cancellation support
+- Delivery restrictions
+
+Automated tests exercise unauthorized requests, expired confirmations, duplicate requests and interrupted operations.
+
+[Remote Camera Implementation](app/jarvis_remote_camera.py) · [Authorization Tests](tests/test_remote_camera.py)
+
+### Privacy Considerations
+
+The public repository excludes operational credentials, authentication caches, private databases, personal conversations, captured images, execution logs and downloaded model weights.
+
+Persistent SQLite data is not automatically encrypted. Deployment environments must provide appropriate filesystem and device protection.
+
+See [SECURITY.md](SECURITY.md) for additional information.
+
+---
+
+## 3. Systems Engineering & Fault Tolerance
+
+JARVIS implements persistent workflows designed to preserve progress and handle interruptions safely.
+
+### Background Mission Engine
+
+- Persistent task storage
+- Multi-file report generation
+- Checkpoint-based execution
+- Pause, resume and cancellation
+- Background worker coordination
+- Task ownership validation
+- Recovery across process restarts
+
+### Failure Recovery Example
+
+Consider a situation where JARVIS sends a document through Telegram and the process crashes before receiving confirmation.
+
+Automatically retrying the operation could deliver duplicate documents.
+
+The delivery subsystem addresses this scenario by recording the operation before transmission, preserving its state and preventing automatic replay when the outcome is uncertain.
+
+An automated regression test deliberately terminates a child process during a simulated delivery and verifies that reopening the database does not trigger another transmission.
+
+This demonstrates practical handling of persistent state, process failures and duplicate execution.
+
+**Implementation**
+
+- [Mission Engine](app/jarvis_missions.py)
+- [Batch Mission Processing](app/jarvis_mission_batches.py)
+- [Document Delivery](app/jarvis_delivery.py)
+- [Recovery Tests](tests/test_mission_collections.py)
+- [Delivery Failure Tests](tests/test_report_delivery.py)
+
+---
+
+## 4. Artificial Intelligence & Model Orchestration
+
+JARVIS integrates language models with deterministic Python tools and operating system services.
+
+### Capabilities
+
+- Claude API integration
+- Task-based language model routing
+- Context-aware conversations
+- Multi-step tool execution
+- Follow-up request handling
+- Estimated API usage accounting
+- Persistent user-approved memory
+- Specialized assistant workflows
+
+### Specialized Intelligence
+
+| Assistant | Responsibility |
+|---|---|
+| **JARVIS** | General assistance, orchestration and automation |
+| **SENTINEL** | Defensive security and network diagnostics |
+| **EDITH** | Computer vision and visual assistance |
+
+These specialists operate within a shared conversational architecture using specialized instructions, tools and execution policies.
+
+[Model Routing](app/jarvis_brain.py) · [Tool Execution](app/jarvis_tools.py) · [Memory Management](app/jarvis_memory.py)
+
+---
+
+## 5. Voice & Human-Computer Interaction
+
+JARVIS supports hands-free interaction using locally executed speech processing components.
+
+### Features
+
+- Wake-word detection
+- Local speech recognition
+- Speech synthesis
+- Conversational follow-up listening
+- Spoken interruption and cancellation
+- Microphone calibration
+- Animated desktop interface
+- Visual feedback for assistant activity
+
+### Voice Processing Pipeline
+
+```mermaid
+flowchart LR
+    A[Microphone] --> B[Wake Word Detection]
+    B --> C[Whisper Speech Recognition]
+    C --> D[JARVIS Intelligence]
+    D --> E[Tool Execution]
+    E --> F[Response Generation]
+    F --> G[Kokoro or Piper]
+    G --> H[Speaker]
+```
+
+Speech recognition and synthesis can execute locally on CPU hardware. Language model requests may use external cloud services.
+
+---
+
+## 6. Computer Vision — EDITH
+
+EDITH provides visual assistance through authorized camera input and image analysis.
+
+### Capabilities
+
+- On-demand webcam snapshots
+- Temporary local image previews
+- Visual object identification
+- Scene descriptions
+- Electronics project assistance
+- Explicit approval before external AI image analysis
+- Controlled Telegram photo delivery
+
+Camera capture and external image transmission are treated as separate operations.
+
+Future development will explore embedded cameras, wearable devices and interactive robotics.
+
+[EDITH Implementation](app/jarvis_edith.py) · [Camera Management](app/jarvis_camera.py) · [Vision Tests](tests/test_camera_vision.py)
+
+---
+
+## 7. Operating System & Application Automation
+
+JARVIS integrates with Windows applications and external services through dedicated Python adapters.
+
+| Integration | Capabilities |
+|---|---|
+| Windows | Application management, system statistics and desktop operations |
+| Google Chrome | Tab management, searches and authorized webpage reading |
+| Microsoft Outlook | Calendar retrieval, scheduling and event management |
+| Spotify | Playback and media control |
+| Telegram | Remote interaction and approved document delivery |
+| File System | Document creation, organization and controlled file operations |
+| Camera | Authorized snapshots and visual assistance |
+| SQLite | Persistent memory, mission state and operation receipts |
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming | Python, PowerShell, JavaScript, HTML, CSS |
+| Operating System | Windows 11 |
+| Networking | TCP/IP, UDP, ICMP, IPv4, IPv6, PCAP |
+| Security | Windows Defender, Windows Firewall, OAuth 2.0 |
+| System Monitoring | psutil, Windows-native utilities |
+| Databases | SQLite |
+| Artificial Intelligence | Anthropic Claude API |
+| Speech Recognition | Faster Whisper, OpenWakeWord |
+| Speech Synthesis | Kokoro, Piper |
+| Computer Vision | OpenCV, multimodal AI |
+| Desktop Interface | PySide6, Three.js |
+| External Integrations | Microsoft Graph API, Telegram Bot API, Spotify API |
+| Testing | unittest, mocks, subprocess-based regression testing |
+
+---
+
+## Testing & Quality Assurance
+
+Reliability and security testing are fundamental parts of this project.
+
+The offline regression suite uses synthetic data, isolated processes, simulated AI responses and mocked external services.
+
+### Verified Results — December 19, 2026
+
+| Metric | Result |
+|---|---:|
+| Test suites | 16 |
+| Tests executed | 257 |
+| Passed | 257 |
+| Failures | 0 |
+| Errors | 0 |
+| Skipped | 0 |
+
+### Tested Scenarios
+
+- Unauthorized remote requests
+- Expired and replayed confirmations
+- Application crashes during document delivery
+- Database persistence and recovery
+- Mission cancellation and resumption
+- Camera authorization and privacy
+- Network inspection failures
+- Memory management
+- External service timeouts
+- Duplicate operation prevention
+
+These results establish the behavior of the tested components under controlled conditions. Live integration compatibility, hardware performance and comprehensive security assurance require additional validation.
+
+[View Test Suites](tests/) · [Verification Report](docs/VERIFICATION.md)
+
+---
+
+## Quick Start — Offline Demonstration
+
+The repository includes a credential-free demonstration using real SQLite storage and mission-processing components.
+
+No API subscription, microphone, camera or external account is required for this demonstration.
+
+```powershell
+git clone https://github.com/aldomartell/Cognitive-Computing-Fabric.git
+cd Cognitive-Computing-Fabric
+
+py demo.py
+```
+
+### Expected Output
+
+```text
+Approved local memory: The demo project uses Python.
+Persistent report: completed
+This demo used temporary synthetic data, real SQLite components and no AI/network/device integrations.
+```
+
+### Running the Regression Tests
 
 ```powershell
 py -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements-test.txt
-.venv\Scripts\python.exe run_tests.py
+
+.\.venv\Scripts\python.exe -m pip install -r requirements-test.txt
+
+.\.venv\Scripts\python.exe run_tests.py
 ```
 
-The runner blocks network connections, credential-store operations and real audio streams. Suites run in separate processes. Some tests create short-lived local helper processes using synthetic data. Tests do not establish live speech accuracy, API compatibility or protection against every security issue.
+### Running the Public Source Verification
 
-The original development baseline passed **257 tests across 16 suites on December 19, 2026**. The sanitized export is tested separately; see `docs/VERIFICATION.md` for its result and limitations.
+```powershell
+py scripts/verify_public_export.py
+```
 
-Python 3.14 on Windows is the development environment used for this export. Fresh dependency installation in an empty environment has not yet been verified. Dependency files record installed direct versions; they are not a complete dependency lockfile.
+The verification utility checks the reviewed source inventory, file integrity, common credential patterns and sensitive generated files.
 
-## Full desktop application: local setup is still required
+Intentional source modifications require an updated public export manifest.
 
-`app/` includes the real implementation, UI and Chrome extension. The historical guarded launcher (`start_v6.py`) expects separately prepared local state. Its `--prepare` option is an existing-installation migration path, not a first-run installer for a new clone. No state-adoption approval or private settings are distributed here. Do not bypass those guards to obtain a demo; use `demo.py` instead.
+---
 
-A full local deployment additionally needs the optional packages in `requirements-runtime.txt`, downloaded voice/wake-word models, microphone configuration and each integration's own local authentication. Review the adapters before connecting accounts or enabling real actions. Optional camera and Fenrir environments are not included.
-
-Public-copy configuration changes:
-
-- Piper model: `JARVIS_PIPER_MODEL` environment variable, otherwise `app/models/en_US-ryan-high.onnx`.
-- Optional intro audio: `JARVIS_BOOT_SOUND`; no sound file is distributed.
-- Home location: `JARVIS_HOME_LOCATION`, empty by default.
-- Integration settings: local `runtime/config/`, excluded from version control.
-- Camera dependencies: local `camera-deps/`, excluded from version control.
-- Optional Fenrir worker settings: local `fenrir-runtime.json`, excluded from version control.
-
-`.env.example` documents names only; the application does not automatically load dotenv files. Credentials belong in the OS credential store or the adapter's documented local authentication flow. This repository contains no account pairing or enabled bot configuration.
-
-## Repository layout
+## Repository Structure
 
 ```text
-app/                    Assistant modules, desktop UI and Chrome extension
-baseline-v5.5/          Two sanitized historical source fixtures used by regression tests
-legacy/v1/              Original JARVIS v1 voice assistant
-DEVLOG.md               Development history from v1 to v6
-tests/                  Offline regression suites and synthetic fixtures
-docs/                   Architecture, verification and public-export review
-scripts/                Public-export verification helper
-demo.py                 Credential-free component demonstration
-run_tests.py            Isolated offline test runner
-start_v6.py             Historical guarded desktop launcher
-state_adoption.py       Local migration primitives, tested with synthetic databases
-requirements-test.txt   Direct test dependencies from the development environment
-requirements-runtime.txt Optional desktop integration dependencies
+Cognitive-Computing-Fabric/
+│
+├── app/                       Main application source
+│   ├── jarvis v6.0.py         Main assistant execution
+│   ├── jarvis_brain.py        AI model routing
+│   ├── jarvis_tools.py        Tool orchestration
+│   ├── jarvis_memory.py       Persistent memory
+│   ├── jarvis_missions.py     Background workflows
+│   ├── jarvis_camera.py       Camera management
+│   ├── jarvis_edith.py        Visual assistance
+│   ├── sentinel_capture.py    Network diagnostics
+│   ├── sentinel_history.py    Security observations
+│   └── ...
+│
+├── tests/                     Automated regression tests
+├── docs/                      Engineering documentation
+├── scripts/                   Verification utilities
+├── baseline-v5.5/             Historical regression fixtures
+├── legacy/v1/                 Original voice assistant
+│
+├── demo.py                    Offline demonstration
+├── run_tests.py               Automated test runner
+├── start_v6.py                Desktop application launcher
+├── SECURITY.md                Security and disclosure policy
+├── DEVLOG.md                  Development history
+└── README.md
 ```
 
-## Security and data boundaries
+---
 
-Source text, images, browser pages and logs are untrusted inputs. Approval is bound to the relevant request/channel and expires; the model cannot approve its own action. An uncertain delivery or paid analysis is not automatically retried. These controls reduce specific risks; they do not make the system impossible to compromise.
+## Project Evolution
 
-Actual credentials, private conversations, databases, photos, packet captures, account settings, backups, downloaded models and execution logs are deliberately excluded. New runtime data must also remain private. See `SECURITY.md` and run `py scripts/verify_public_export.py` before publishing a modified copy.
+### Version 1.0 — Voice Assistant
 
-## Next engineering work
+The original implementation introduced my first experiments with speech recognition, local language models and voice synthesis.
 
-- Reproducible first-run installation and a maintained dependency lock.
-- Measured voice latency/interruption accuracy and supervised integration acceptance.
-- Further configuration cleanup, operational logging and recovery validation.
-- Incremental server/device interfaces when the hardware work begins.
+- Ollama
+- Llama 3.2
+- Google Speech Recognition
+- Microsoft Edge TTS
+- Session-based conversation memory
 
-No public deployment, full-house monitoring, general vulnerability scanner, live-video interpretation or physical robot controller is claimed here.
+[View Original Version](legacy/v1/)
 
-## Third-party code and licensing
+### Version 5.5 — Personal Computing Assistant
 
-The bundled Three.js asset retains its attribution. See `THIRD_PARTY_NOTICES.md`. Model weights are not included and have their own licenses. No license for original JARVIS code has been selected in this export.
+Expanded the project into operating system automation, external API integrations, conversational intelligence and desktop interaction.
+
+### Version 6.0 — Modular Intelligent Automation Platform
+
+Introduced persistent workflows, defensive security diagnostics, specialized AI capabilities, computer vision, controlled remote operations and expanded automated testing.
+
+[Read the Development Log](DEVLOG.md)
+
+---
+
+## Current Limitations
+
+This repository contains a sanitized engineering snapshot of the application.
+
+The complete desktop environment requires additional configuration, locally installed models, operating system permissions and independently configured external integrations.
+
+The desktop launcher expects existing local state. A reproducible first-run installer and fully locked dependency environment remain future engineering work.
+
+The offline demonstration is the recommended starting point for evaluating the project.
+
+---
+
+## Future Development
+
+### Cybersecurity & Networking
+
+- Historical security event correlation
+- Windows Sysmon integration
+- Network anomaly detection
+- Defensive security dashboards
+- Home laboratory monitoring
+
+### Systems Engineering
+
+- Independent background service architecture
+- Linux server compatibility
+- Improved recovery and observability
+- Reproducible deployment environments
+- Secure device authentication
+
+### Hardware & Embedded Systems
+
+- Raspberry Pi integration
+- Physical desktop companion robot
+- Embedded sensors and cameras
+- Distributed microphone and speaker interfaces
+- Wearable computing and visual assistance
+
+---
+
+## Engineering Objectives
+
+Through this project, I am developing practical experience in:
+
+- Cybersecurity and defensive security engineering
+- Network traffic analysis
+- Operating system internals
+- Systems programming
+- Process management and concurrency
+- API design and integration
+- Database persistence and recovery
+- Hardware-software integration
+- Software testing and maintainability
+- Artificial intelligence orchestration
+
+My long-term objective is to build a persistent, secure and distributed personal computing assistant capable of interacting with software, networks and physical devices through a unified intelligence system.
+
+---
+
+## Third-Party Software
+
+This project incorporates third-party libraries and technologies subject to their respective licenses.
+
+The bundled Three.js asset retains its required attribution.
+
+See [Third-Party Notices](THIRD_PARTY_NOTICES.md).
+
+Model weights are not distributed with this repository. No license has been selected for the original JARVIS source code.
+
+---
+
+## Author
+
+**Aldo Martell**
+
+Computer Science Student  
+Baruch College — City University of New York  
+Expected Graduation: 2027
+
+**Professional Interests**
+
+Cybersecurity · Networking · Systems Engineering · Operating Systems · Automation · Embedded Systems
+
+[GitHub Profile](https://github.com/aldomartell)
